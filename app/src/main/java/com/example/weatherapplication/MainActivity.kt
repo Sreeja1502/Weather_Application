@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.weatherapplication.ui.theme.WeatherApplicationTheme
+import com.example.weatherapplication.weather_ui.Homescreen
+import com.example.weatherapplication.weather_ui.MainScreen
+import com.example.weatherapplication.weather_ui.Screen
+import com.example.weatherapplication.weather_ui.SearchScreen
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
@@ -33,14 +38,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-           val navController = rememberNavController()
+            WeatherApplicationTheme {
+                val navController = rememberNavController()
 
-            NavHost(
-                navController=navController,
-                startDestination ="splashscreen"
-            ) {
-                composable("splashscreen") { SplashScreen(navController) }
-                composable("mainscreen") { mainScreen() }
+                NavHost(
+                    navController = navController,
+                    startDestination =Screen.Splash.route        //"splashscreen"
+                ) {
+                    composable(Screen.Splash.route) { SplashScreen(navController) }
+                    composable(Screen.Main.route) { MainScreen() }
+                }
             }
         }
     }
@@ -52,7 +59,7 @@ fun SplashScreen(navController: NavController) {
 
         modifier = Modifier.padding(16.dp),
         verticalArrangement = Arrangement.Center,
-        //horizontalAlignment=Alignment.Center
+        horizontalAlignment=Alignment.CenterHorizontally
     ) {
         Box {
             Image(
@@ -63,8 +70,8 @@ fun SplashScreen(navController: NavController) {
         }
         LaunchedEffect(Unit) {
             delay(2000)
-            navController.navigate("mainscreen") {
-                popUpTo("splashscreen") {
+            navController.navigate(Screen.Main.route) {
+                popUpTo(Screen.Splash.route) {
                     inclusive = true
                 } //removes the splash from the back stack so pressing back won’t return to it.
             }
@@ -73,20 +80,9 @@ fun SplashScreen(navController: NavController) {
     }
 }
 
-@Composable
-fun mainScreen(){
-
-    Text("Welcome to Main Screen!", style = MaterialTheme.typography.headlineLarge)
-
-}
 
     @Preview(showBackground=true)
     @Composable
     fun splashpreview(){
         SplashScreen(navController= rememberNavController())
-    }
-    @Preview(showBackground=true)
-    @Composable
-    fun smainpreview(){
-        mainScreen()
     }
