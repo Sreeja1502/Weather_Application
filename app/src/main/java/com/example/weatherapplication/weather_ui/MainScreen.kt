@@ -3,15 +3,35 @@ package com.example.weatherapplication.weather_ui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.weatherapplication.data.WeatherRepository
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModelFactory
+import com.example.weatherapplication.data.api.RetrofitInstance
 
 
 @Composable
 fun MainScreen(){
+
+    //depedency chain - 3 lines ->now weatherViewModel
+    //is available inside MainScreen.
+    val repository =WeatherRepository(RetrofitInstance.api)
+    val factory = WeatherViewModelFactory(repository)
+    val weatherviewmodel :WeatherViewModel = viewModel(factory=factory)
+
+
+     LaunchedEffect(Unit) {
+         weatherviewmodel.getWeather(
+             latitude = 23.83,
+             longitude = 91.28
+         )
+     }
 
     val bottomNavController = rememberNavController()
 

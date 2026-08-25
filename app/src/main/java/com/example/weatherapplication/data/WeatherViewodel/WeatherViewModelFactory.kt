@@ -19,3 +19,10 @@ class WeatherViewModelFactory (
         throw IllegalArgumentException("Unknown VIewModel CLass")
     }
 }
+//technically could
+
+//val viewModel = WeatherViewModel(
+//    WeatherRepository(
+//        RetrofitInstance.api
+//    )
+//)
