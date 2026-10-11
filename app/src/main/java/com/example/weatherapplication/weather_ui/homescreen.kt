@@ -1,5 +1,6 @@
 package com.example.weatherapplication.weather_ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,8 +26,12 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.navigation.NavController
@@ -37,11 +42,25 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
+import com.example.weatherapplication.data.WeatherRepository
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModelFactory
+import com.example.weatherapplication.data.api.RetrofitInstance
 
 
 @Composable
-fun Homescreen (navController:NavController){
+fun Homescreen (bottomNavController: NavController,
+                weatherViewModel: WeatherViewModel){
+
+    LaunchedEffect(Unit) {
+        weatherViewModel.getWeather(
+            latitude = 23.83,
+            longitude = 91.28
+        )
+    }
+    val weather by weatherViewModel.weather.collectAsState() //collectAsState() converts that Flow into Compose-observable state.
 
     Column (
         modifier = Modifier.fillMaxSize().padding(5.dp)
@@ -96,7 +115,17 @@ fun Homescreen (navController:NavController){
                 elevation = CardDefaults.cardElevation(13.dp),
                 colors = CardDefaults.cardColors(contentColor = Color.Transparent)
             ) {
+                Text(
+                    text = if (weather != null) {
+                        "${weather!!.current.temperature_2m}°C"
+                    } else {
+                        "Loading..."
+                    },
+                    modifier = Modifier.size(39.dp)
+                        .background(color= Color.White)
+                        .padding(5.dp)
 
+                )
             }
         }
 
@@ -155,7 +184,7 @@ fun Homescreen (navController:NavController){
                             modifier = Modifier//.weight(3f)
                                 .padding(1.dp)
                                 .clickable{
-                                    navController.navigate(Screen.Forecast.route)
+                                    bottomNavController.navigate(Screen.Forecast.route)
                                 }
 
                         )
@@ -250,7 +279,19 @@ fun timeList(){
 }
 
 @Preview(showBackground = true)
-    @Composable
-    fun HomescreenPreview() {
-        Homescreen(rememberNavController())
-    }
+@Composable
+fun HomescreenPreview() {
+
+    val repository = WeatherRepository(RetrofitInstance.api)
+
+    val factory = WeatherViewModelFactory(repository)
+
+    val weatherViewModel: WeatherViewModel = viewModel(
+        factory = factory
+    )
+
+    Homescreen(
+        rememberNavController(),
+        weatherViewModel = weatherViewModel
+    )
+}

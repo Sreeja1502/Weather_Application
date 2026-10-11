@@ -26,12 +26,12 @@ fun MainScreen(){
     val weatherviewmodel :WeatherViewModel = viewModel(factory=factory)
 
 
-     LaunchedEffect(Unit) {
-         weatherviewmodel.getWeather(
-             latitude = 23.83,
-             longitude = 91.28
-         )
-     }
+//     LaunchedEffect(Unit) {
+//         weatherviewmodel.getWeather(
+//             latitude = 23.83,
+//             longitude = 91.28
+//         )
+//     }
 
     val bottomNavController = rememberNavController()
 
@@ -48,7 +48,8 @@ fun MainScreen(){
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(Screen.Home.route) {
-                Homescreen(bottomNavController)
+                Homescreen(bottomNavController=bottomNavController,
+                    weatherViewModel = weatherviewmodel)
             }
 
             composable(Screen.Search.route) {
@@ -75,6 +76,6 @@ fun MainScreen(){
 
 @Preview(showBackground=true)
 @Composable
-fun mainpreview(){
+fun Mainpreview(){
     MainScreen()
 }

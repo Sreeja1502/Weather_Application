@@ -16,7 +16,7 @@ class WeatherViewModel(
     //The ViewModel should control the state.This is our observable state.
 
     //the UI only gets:
-    private val weather :StateFlow<WeatherResponse?> = _weather//which is read-only.
+     val weather :StateFlow<WeatherResponse?> = _weather//which is read-only.
 
     fun getWeather(
         latitude:Double,
