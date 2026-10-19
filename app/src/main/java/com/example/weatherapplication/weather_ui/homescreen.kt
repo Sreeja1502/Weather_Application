@@ -103,29 +103,38 @@ fun Homescreen (bottomNavController: NavController,
         Spacer(modifier = Modifier.height(190.dp))
 
         Box(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.size(380.dp,160.dp) ,
 
             contentAlignment = Alignment.Center
         ) {
             Card(
-                modifier = Modifier.width(320.dp)
-                    .padding(3.dp)
-                    .height(160.dp),
+                modifier = Modifier.width(380.dp)
+                    .height(160.dp)
+                    .padding(1.dp),
                 shape = RoundedCornerShape(23.dp),
-                elevation = CardDefaults.cardElevation(13.dp),
-                colors = CardDefaults.cardColors(contentColor = Color.Transparent)
+                elevation = CardDefaults.cardElevation(3.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor=Color.Transparent,
+                    contentColor = Color.Black)
             ) {
-                Text(
-                    text = if (weather != null) {
-                        "${weather!!.current.temperature_2m}°C"
-                    } else {
-                        "Loading..."
-                    },
-                    modifier = Modifier.size(39.dp)
-                        .background(color= Color.White)
-                        .padding(5.dp)
+               Box(
+                    modifier = Modifier.fillMaxSize().padding(3.dp),
+                    contentAlignment = Alignment.TopStart
+                ) {
+                    Text(
+                        text = if (weather != null) {
+                            "${weather!!.current.temperature_2m}°C"
+                        } else {
+                            "Loading..."
+                        },
+                        color=Color.Black,
+                        fontSize = 25.sp,
+                       modifier = Modifier.padding(2.dp)//size(39.dp)
+//                            .background(color = Color.White)
 
-                )
+
+                    )
+                }
             }
         }
 

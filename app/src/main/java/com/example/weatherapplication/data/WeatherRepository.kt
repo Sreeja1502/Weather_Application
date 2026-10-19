@@ -6,15 +6,19 @@ import com.example.weatherapplication.data.api.weatherapiservice
 class WeatherRepository(
     private val api:weatherapiservice  //Repository needs a WeatherApiService to do its job
 ){
-    suspend fun getCurrentWeather(  //Give me the current weather for these coordinates.
-        latitude:Double,
-        longitude:Double
-    ):WeatherResponse{
+    //Give me the current weather for these coordinates.
+    suspend fun getCurrentWeather(
+        latitude: Double,
+        longitude: Double
+    ): WeatherResponse {
+
         return api.getweather(
             latitude = latitude,
             longitude = longitude,
-            current = "temperature_2m, relative_humidity_2m , wind_speed_10m,dailyy ,hourlyy,weeklyy"
-
+            current = "temperature_2m,relative_humidity_2m,wind_speed_10m",
+            hourly = "temperature_2m",
+            daily = "temperature_2m_max,temperature_2m_min",
+            timezone = "auto"
         )
     }
 }
