@@ -41,7 +41,7 @@ fun MainScreen(){
           //  NavigationBar(bottomNavController)
         }
     ) {  innerPadding ->
-
+//Navigation Graph
         NavHost(
             navController = bottomNavController,
             startDestination = Screen.Home.route,

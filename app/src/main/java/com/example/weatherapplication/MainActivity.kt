@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
 fun SplashScreen(navController: NavController) {
 
     LaunchedEffect(Unit) {
-        delay(2000)
+        delay(5000)
 
         navController.navigate(Screen.Main.route) {
             popUpTo(Screen.Splash.route) {
