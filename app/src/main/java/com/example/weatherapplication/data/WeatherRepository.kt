@@ -21,4 +21,15 @@ class WeatherRepository(
             timezone = "auto"
         )
     }
+
+
+    // New function: Search city by name
+    suspend fun searchCities(
+        cityName: String
+    ): GeocodingResponse {
+
+        return api.searchCity(
+            cityName = cityName
+        )
+    }
 }

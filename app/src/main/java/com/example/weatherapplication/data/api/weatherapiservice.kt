@@ -25,6 +25,20 @@ interface weatherapiservice {
         // @Query("weekly") weekly:String,
         @Query("timezone") timezone: String = "auto"
     ): WeatherResponse
+
+
+
+
+// New city geocoding API
+@GET("https://geocoding-api.open-meteo.com/v1/search")
+suspend fun searchCity(
+
+    @Query("name") cityName: String,
+    @Query("count") count: Int = 5,
+    @Query("language") language: String = "en",
+    @Query("format") format: String = "json"
+
+): GeocodingResponse
 }
 
 //https://api.open-meteo.com/v1/forecast

@@ -88,8 +88,10 @@ fun MainScreen() {
             }
 
             composable(Screen.Forecast.route) {
-
-                ForecastScreen(bottomNavController)
+                ForecastScreen(
+                    navController = bottomNavController,
+                    weatherViewModel = weatherViewModel
+                )
             }
         }
     }

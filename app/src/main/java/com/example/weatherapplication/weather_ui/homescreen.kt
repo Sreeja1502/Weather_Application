@@ -48,8 +48,10 @@ import com.example.weatherapplication.data.api.RetrofitInstance
 
 
 @Composable
-fun Homescreen (bottomNavController: NavController,
-                weatherViewModel: WeatherViewModel){
+fun Homescreen(
+    bottomNavController: NavController,
+    weatherViewModel: WeatherViewModel
+) {
 
     LaunchedEffect(Unit) {
         weatherViewModel.getWeather(
@@ -57,240 +59,306 @@ fun Homescreen (bottomNavController: NavController,
             longitude = 91.28
         )
     }
-    val weather by weatherViewModel.weather.collectAsState() //collectAsState() converts that Flow into Compose-observable state.
 
-    Column (
-        modifier = Modifier.fillMaxSize().padding(5.dp)
-           // .background(color = Color.Black)
+    val weather by weatherViewModel.weather.collectAsState()
 
+    WeatherBackground(
+        temperature = weather?.current?.temperature_2m,
+        humidity = weather?.current?.relative_humidity_2m
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .padding(5.dp),
-            verticalAlignment=Alignment.CenterVertically, //these two lines r for equal position visually of these 3 ui components
-            horizontalArrangement = Arrangement.SpaceBetween
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(5.dp)
         ) {
-//            Icon(
-//                imageVector = Icons.Outlined.ArrowBack,
-//                contentDescription = "return",
-//                modifier = Modifier.size(40.dp)
-//                    .padding(4.dp)
-//            )
 
-            Text("City",
-                style = TextStyle(
-                fontSize = 30.sp,              // change size
-                fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
-            ),
-                modifier = Modifier.//size(40.dp)   .
-                weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuals sometimes
-                    .padding(1.dp),
-                textAlign= TextAlign.Center
-            )
-          //  Divider(modifier = Modifier.width(292.dp))
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = "settings",
-                modifier = Modifier.size(40.dp)
-                    .padding(4.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(190.dp))
-
-        Box(
-            modifier = Modifier.size(380.dp,160.dp) ,
-
-            contentAlignment = Alignment.Center
-        ) {
-            Card(
-                modifier = Modifier.width(380.dp)
-                    .height(160.dp)
-                    .padding(1.dp),
-                shape = RoundedCornerShape(23.dp),
-                elevation = CardDefaults.cardElevation(3.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor=Color.Transparent,
-                    contentColor = Color.Black)
+            // Top bar
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-               Box(
-                    modifier = Modifier.fillMaxSize().padding(3.dp),
-                    contentAlignment = Alignment.TopStart
-                ) {
-                    Text(
-                        text = if (weather != null) {
-                            "${weather!!.current.temperature_2m}°C"
-                        } else {
-                            "Loading..."
-                        },
-                        color=Color.Black,
-                        fontSize = 25.sp,
-                       modifier = Modifier.padding(2.dp)//size(39.dp)
-//                            .background(color = Color.White)
 
+                Text(
+                    text = "City",
+                    style = TextStyle(
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(1.dp),
+                    textAlign = TextAlign.Center,
+                    color = Color.White
+                )
 
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = "Settings",
+                    modifier = Modifier
+                        .size(40.dp)
+                        .padding(4.dp),
+                    tint = Color.White
+                )
+            }
+
+            Spacer(modifier = Modifier.height(190.dp))
+
+            // Main weather card
+            Box(
+                modifier = Modifier.size(380.dp, 160.dp),
+                contentAlignment = Alignment.Center
+            ) {
+
+                Card(
+                    modifier = Modifier
+                        .width(380.dp)
+                        .height(160.dp)
+                        .padding(1.dp),
+                    shape = RoundedCornerShape(23.dp),
+                    elevation = CardDefaults.cardElevation(6.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color.White.copy(alpha = 0.25f),
+                        contentColor = Color.White
                     )
+                ) {
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(12.dp),
+                        contentAlignment = Alignment.TopStart
+                    ) {
+
+                        Column {
+
+                            Text(
+                                text = if (weather != null) {
+                                    "${weather!!.current.temperature_2m}°C"
+                                } else {
+                                    "Loading..."
+                                },
+                                color = Color.White,
+                                fontSize = 38.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            if (weather != null) {
+
+                                Text(
+                                    text = "Humidity: ${weather!!.current.relative_humidity_2m}%",
+                                    color = Color.White,
+                                    fontSize = 16.sp
+                                )
+
+                                Text(
+                                    text = "Wind: ${weather!!.current.wind_speed_10m} km/h",
+                                    color = Color.White,
+                                    fontSize = 16.sp
+                                )
+                            }
+                        }
+                    }
                 }
             }
-        }
 
-                Column (modifier = Modifier.padding(3.dp)) {
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
-                            .padding(5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "Other Cities",
-                            style = TextStyle(
-                                fontSize = 15.sp,              // change size
-                                fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                                fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
-                            ),
-                            modifier = Modifier.weight(3f)//better then size ,takes up required space efficiently in this way
-                            .padding(1.dp),
-                        )
-                        Icon(
-                            imageVector =Icons.Default.Add,
-                            contentDescription="Add",
-                            modifier = Modifier.padding(3.dp)
-                                .size(37.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    CityList()
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
-                            .padding(5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween   // ✅ pushes them apart
-                    ) {
-                        Text(
-                            text = "Today",
-                            style = TextStyle(
-                                fontSize = 15.sp,              // change size
-                                fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                                fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
-                            ),
-                            modifier = Modifier.weight(3f)
-                                .padding(1.dp),
-                        )
-
-                        Text("7-day ForeCasts",
-                            style = TextStyle(
-                                fontSize = 15.sp,              // change size
-                                fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                                fontFamily = FontFamily.Serif , // SansSerif, Monospace, or custom
-                                textDecoration = TextDecoration.Underline
-                            ),
-                            modifier = Modifier//.weight(3f)
-                                .padding(1.dp)
-                                .clickable{
-                                    bottomNavController.navigate(Screen.Forecast.route){
-                                        launchSingleTop=true
-                                    }
-                                }
-
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(5.dp))
-
-                    TimeList()
-
-
-                }
-        }
-}
-
-
-data class CardItem(
-    val city:String,
-    val update:String
-    )
-
-@Composable
-fun CityList(){
-val cardList=listOf(
-    CardItem("a","sites"),
-    CardItem("awd","Isis"),
-    CardItem("after","fess"),
-    CardItem("dicom","sites"),
-    CardItem("noa","sdks")
-)
-LazyRow (
-    modifier = Modifier.height(98.dp).padding(1.dp),
-    contentPadding = PaddingValues(14.dp),
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
-) {
-    items(cardList){
-        item->
-        //Glass
-        Card(
-            modifier = Modifier.width(125.dp).height(95.dp),
-            shape = RoundedCornerShape(23.dp)
-        ){
+            // Other Cities
             Column(
-                modifier = Modifier.padding(8.dp)
-            ){
-                Text(item.city)
-                Text(item.update)
+                modifier = Modifier.padding(3.dp)
+            ) {
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(5.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    Text(
+                        text = "Other Cities",
+                        style = TextStyle(
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Serif
+                        ),
+                        modifier = Modifier
+                            .weight(3f)
+                            .padding(1.dp),
+                        color = Color.White
+                    )
+
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Add",
+                        modifier = Modifier
+                            .padding(3.dp)
+                            .size(37.dp),
+                        tint = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                CityList()
+
+                // Forecast navigation
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    Text(
+                        text = "Today",
+                        style = TextStyle(
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Serif
+                        ),
+                        modifier = Modifier
+                            .weight(3f)
+                            .padding(1.dp),
+                        color = Color.White
+                    )
+
+                    Text(
+                        text = "7-day Forecasts",
+                        style = TextStyle(
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Serif,
+                            textDecoration = TextDecoration.Underline
+                        ),
+                        modifier = Modifier
+                            .padding(1.dp)
+                            .clickable {
+                                bottomNavController.navigate(Screen.Forecast.route) {
+                                    launchSingleTop = true
+                                }
+                            },
+                        color = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(5.dp))
+
+                TimeList()
             }
         }
     }
 }
-}
-
-//@Composable
-//fun GlassCard(modifier: Modifier=Modifier, shape: RoundedCornerShape, content: () -> Unit) {
-//
-//}
 
 
-data class TimecardItem(
-    val time :Int,
-    val temp:Int
+// Other city card data
+data class CardItem(
+    val city: String,
+    val update: String
 )
 
 @Composable
-fun TimeList(){
-    val cardList=listOf(
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34),
-        TimecardItem(32,34)
-       
+fun CityList() {
+
+    val cardList = listOf(
+        CardItem("a", "sites"),
+        CardItem("awd", "Isis"),
+        CardItem("after", "fess"),
+        CardItem("dicom", "sites"),
+        CardItem("noa", "sdks")
     )
-    LazyRow (
-        modifier = Modifier.height(200.dp).padding(2.dp),
+
+    LazyRow(
+        modifier = Modifier
+            .height(98.dp)
+            .padding(1.dp),
+        contentPadding = PaddingValues(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+
+        items(cardList) { item ->
+
+            Card(
+                modifier = Modifier
+                    .width(125.dp)
+                    .height(95.dp),
+                shape = RoundedCornerShape(23.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.25f)
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(8.dp)
+                ) {
+                    Text(item.city, color = Color.White)
+                    Text(item.update, color = Color.White)
+                }
+            }
+        }
+    }
+}
+
+
+// Hourly weather card data
+data class TimecardItem(
+    val time: Int,
+    val temp: Int
+)
+
+@Composable
+fun TimeList() {
+
+    val cardList = listOf(
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34),
+        TimecardItem(32, 34)
+    )
+
+    LazyRow(
+        modifier = Modifier
+            .height(200.dp)
+            .padding(2.dp),
         contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        items(cardList){
-                item->
+
+        items(cardList) { item ->
+
             Card(
-                modifier = Modifier.width(71.dp).height(180.dp),
-                shape = RoundedCornerShape(23.dp)
-            ){
+                modifier = Modifier
+                    .width(71.dp)
+                    .height(180.dp),
+                shape = RoundedCornerShape(23.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.25f)
+                )
+            ) {
+
                 Column(
                     modifier = Modifier.padding(8.dp)
-                ){
-                    Text("${item.time} AM")
-                    Text("${item.temp} C")
+                ) {
 
+                    Text("${item.time} AM", color = Color.White)
+                    Text("${item.temp} C", color = Color.White)
                 }
             }
         }
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable

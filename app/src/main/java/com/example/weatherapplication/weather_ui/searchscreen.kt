@@ -46,8 +46,15 @@ import androidx.navigation.compose.rememberNavController
 
 @Composable
 fun SearchScreen(navController: NavController) {
+
+    var query by remember { mutableStateOf("") }
+
+    val startVoiceRecognition = rememberVoiceRecognitionLauncher {
+        query = it
+    }
+
     Column(
-        modifier = Modifier.fillMaxSize().padding(5.dp)
+        modifier = Modifier.fillMaxSize().padding(20.dp)
         // .background(color = Color.Black)
 
     ) {

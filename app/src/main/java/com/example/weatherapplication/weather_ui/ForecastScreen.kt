@@ -1,6 +1,5 @@
 package com.example.weatherapplication.weather_ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,58 +9,75 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.weatherapplication.data.WeatherRepository
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
+import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModelFactory
+import com.example.weatherapplication.data.api.RetrofitInstance
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
 
 
 @Composable
-fun ForecastScreen(navController: NavController) {
-    Column (
-        modifier = Modifier.fillMaxSize().padding(5.dp)
-        // .background(color = Color.Black)
+fun ForecastScreen(navController: NavController,
+                   weatherViewModel: WeatherViewModel
+) {
+    val weather by weatherViewModel.weather.collectAsState()
 
+    WeatherBackground(
+        temperature = weather?.current?.temperature_2m,
+        humidity = weather?.current?.relative_humidity_2m
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .padding(5.dp),
-            verticalAlignment= Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
-            horizontalArrangement = Arrangement.SpaceBetween
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(5.dp)
+            // .background(color = Color.Black)
+
         ) {
-            IconButton(
-                onClick = {
-                    navController.popBackStack()
-                }
+            //Top Bar
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                // .padding(5.dp),
+                verticalAlignment = Alignment.CenterVertically  //these two lines r for equipostion visually of these 3 ui components
+                // horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Return",
-                    modifier = Modifier.size(40.dp).padding(4.dp)
-                )
-            }
+                IconButton(
+                    onClick = {
+                        navController.popBackStack()
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Go Back",
+                        tint = Color.White
+                        //modifier = Modifier.size(40.dp).padding(4.dp)
+                    )
+                }
 //            Icon(
 //                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
 //                contentDescription = "return",
@@ -72,51 +88,156 @@ fun ForecastScreen(navController: NavController) {
 //                    }
 //            )
 
-            Text("7 Days",
-                style = TextStyle(
-                    fontSize = 30.sp,              // change size
-                    fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                    fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
-                ),
-                modifier = Modifier.//size(40.dp)   .
-                weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuls sometimes
-                    .padding(1.dp),
-                textAlign= TextAlign.Center
-            )
-            //  Divider(modifier = Modifier.width(292.dp))
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = "settings",
-                modifier = Modifier.size(40.dp)
-                    .padding(4.dp)
-            )
-        }
+                Text(
+                    "7-Days Forecast",
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+//                    style = TextStyle(
+//                        fontSize = 30.sp,              // change size
+//                        fontWeight = FontWeight.Bold,  // bold, light, medium etc.
+//                        fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
+//                    ),
+//                    modifier = Modifier
+//                        .//size(40.dp)   .
+//                        weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuls sometimes
+//                        .padding(1.dp),
+//                    textAlign = TextAlign.Center
+                )
+                //  Divider(modifier = Modifier.width(292.dp))
 
-        Spacer(modifier = Modifier.height(50.dp))
 
-        Box(
-            modifier = Modifier.fillMaxWidth(),
+                Spacer(modifier = Modifier.height(20.dp))
 
-            contentAlignment = Alignment.Center
-        ) {
-            Card(
-                modifier = Modifier.width(360.dp)
-                    .padding(3.dp)
-                    .height(200.dp),
-                shape = RoundedCornerShape(23.dp),
-                elevation = CardDefaults.cardElevation(10.dp),
-                colors = CardDefaults.cardColors(contentColor = Color.Transparent)
-            ) {
+                if (weather == null) {
 
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Loading forecast...",
+                            color = Color.White,
+                            fontSize = 18.sp
+                        )
+                    }
+
+                } else {
+
+                    val dailyWeather = weather!!.daily
+
+                    Text(
+                        text = "Daily temperature",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(15.dp))
+
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+
+                        items(dailyWeather.time.indices.toList()) { index ->
+
+                            val date = dailyWeather.time[index]
+
+                            val formattedDate = try {
+                                LocalDate.parse(date).format(
+                                    DateTimeFormatter.ofPattern(
+                                        "EEE, dd MMM",
+                                        Locale.getDefault()
+                                    )
+                                )
+                            } catch (e: Exception) {
+                                date
+                            }
+
+                            ForecastCard(
+                                date = formattedDate,
+                                maxTemperature = dailyWeather.temperature_2m_max[index],
+                                minTemperature = dailyWeather.temperature_2m_min[index]
+                            )
+                        }
+                    }
+                }
             }
         }
+    }
+}
 
+    @Composable
+    fun ForecastCard(
+    date: String,
+    maxTemperature: Double,
+    minTemperature: Double
+) {
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(85.dp),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White.copy(alpha = 0.25f)
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 4.dp
+        )
+    ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Text(
+                text = date,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White
+            )
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+
+                Text(
+                    text = "↑ ${maxTemperature}°",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+
+                Text(
+                    text = "↓ ${minTemperature}°",
+                    fontSize = 16.sp,
+                    color = Color.White.copy(alpha = 0.85f)
+                )
+            }
+        }
     }
 }
 
 
 @Preview(showBackground = true)
 @Composable
-fun ForecastscreenPreview(){
-    ForecastScreen(rememberNavController())
+fun ForecastscreenPreview() {
+
+    val repository = WeatherRepository(RetrofitInstance.api)
+
+    val factory = WeatherViewModelFactory(repository)
+
+    val weatherViewModel: WeatherViewModel = viewModel(
+        factory = factory
+    )
+
+    ForecastScreen(
+        navController = rememberNavController(),
+        weatherViewModel = weatherViewModel
+    )
 }
