@@ -15,11 +15,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,15 +51,26 @@ fun ForecastScreen(navController: NavController) {
             verticalAlignment= Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "return",
-                modifier = Modifier.size(40.dp)
-                    .padding(4.dp)
-                    .clickable{
-                        navController.popBackStack()
-                    }
-            )
+            IconButton(
+                onClick = {
+                    navController.popBackStack()
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Return",
+                    modifier = Modifier.size(40.dp).padding(4.dp)
+                )
+            }
+//            Icon(
+//                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+//                contentDescription = "return",
+//                modifier = Modifier.size(40.dp)
+//                    .padding(4.dp)
+//                    .clickable{
+//                        navController.popBackStack()
+//                    }
+//            )
 
             Text("7 Days",
                 style = TextStyle(

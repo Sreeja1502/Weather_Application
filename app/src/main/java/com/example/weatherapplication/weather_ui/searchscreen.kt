@@ -57,6 +57,8 @@ fun SearchScreen(navController: NavController) {
             verticalAlignment = Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+
+            //Search is a bottom navigation destination.generally don't need a back arrow on your four main tabs.
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "return",

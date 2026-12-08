@@ -1,5 +1,11 @@
+
 package com.example.weatherapplication.weather_ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Home
@@ -12,11 +18,18 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import androidx.wear.compose.navigation.currentBackStackEntryAsState
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 
 
 data class BottomNavitems(
@@ -29,23 +42,29 @@ data class BottomNavitems(
 @Composable
 fun BottomNavigationBar(
     navController: NavController
-){
+) {
+
+    // Navigation destinations already present in your application.
     val items = listOf(
+
         BottomNavitems(
             Screen.Home.route,
             Icons.Filled.Home,
             Icons.Outlined.Home
         ),
+
         BottomNavitems(
             Screen.Search.route,
             Icons.Filled.Search,
             Icons.Outlined.Search
         ),
+
         BottomNavitems(
             Screen.Settings.route,
             Icons.Filled.Settings,
             Icons.Outlined.Settings
         ),
+
         BottomNavitems(
             Screen.Saved.route,
             Icons.Filled.AccountCircle,
@@ -53,69 +72,98 @@ fun BottomNavigationBar(
         )
     )
 
+    // Observe the currently active navigation destination.
     val navBackStackEntry by navController.currentBackStackEntryAsState()
+
     val currentRoute = navBackStackEntry?.destination?.route
 
-    NavigationBar {
+    // Rounded translucent container surrounding the navigation items.
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 8.dp),
 
-        items.forEach { item ->
+        shape = RoundedCornerShape(30.dp),
 
-            NavigationBarItem(
+        color = Color.White.copy(alpha = 0.20f),
 
-                selected = currentRoute==item.route,
+        border = BorderStroke(
+            width = 1.dp,
+            color = Color.White.copy(alpha = 0.35f)
+        ),
 
-                onClick = {
-                    navController.navigate(item.route)
-                },
+        shadowElevation = 8.dp
+    ) {
 
-                icon = {
-                    Icon(
-                        imageVector =
-                        if(currentRoute==item.route) item.selectedIcon
-                        else item.unselectedIcon,
+        NavigationBar(
 
-                        contentDescription = null
+            modifier = Modifier.height(64.dp),
+
+            containerColor = Color.Transparent,
+
+            tonalElevation = 0.dp
+
+        ) {
+
+            items.forEach { item ->
+
+                val selected = currentRoute == item.route
+
+                NavigationBarItem(
+
+                    selected = selected,
+
+                    onClick = {
+
+                        // Avoid creating duplicate copies of the same screen.
+                        navController.navigate(item.route) {
+
+                            popUpTo(navController.graph.startDestinationId) {
+                                saveState = true
+                            }
+
+                            launchSingleTop = true
+
+                            restoreState = true
+                        }
+                    },
+
+                    icon = {
+
+                        Icon(
+                            imageVector = if (selected) {
+                                item.selectedIcon
+                            } else {
+                                item.unselectedIcon
+                            },
+
+                            contentDescription = item.route
+                        )
+                    },
+
+                    // Reference design uses icons without text labels.
+                    label = null,
+
+                    alwaysShowLabel = false,
+
+                    colors = NavigationBarItemDefaults.colors(
+
+                        selectedIconColor = Color.White,
+
+                        unselectedIconColor = Color.White.copy(alpha = 0.75f),
+
+                        indicatorColor = Color.White.copy(alpha = 0.20f)
+
                     )
-                }
-            )
+                )
+            }
         }
     }
-/*
-    var selecteditemindex by rememberSaveable{
-        mutableStateOf(0)
-    }
+}
 
-    Spacer(modifier= Modifier.height(20.dp))
 
-    Surface (
-        modifier= Modifier.fillMaxWidth(),
-        color= MaterialTheme.colorScheme.background
-    ){
-        Scaffold(
-            bottomBar = {
-                NavigationBar {
-                    itemslist.forEachIndexed { index, bottomNavitems ->
-                        NavigationBarItem(
-                            selected = selecteditemindex == index,  //???????????????????????????????
-                            onClick = {
-                                selecteditemindex = index
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector =
-                                        if (selecteditemindex == index)
-                                            bottomNavitems.selectedIcon
-                                        else bottomNavitems.unselectedIcon,
-                                    contentDescription = null
-                                )
-                            }
-                        )
-                    }
-
-                }
-            }
-
-        )
-
- */
+@Preview(showBackground = true)
+@Composable
+fun BottomNavigationBarPreview(){
+    BottomNavigationBar(rememberNavController())
 }

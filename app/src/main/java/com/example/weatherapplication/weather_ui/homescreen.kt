@@ -1,6 +1,5 @@
 package com.example.weatherapplication.weather_ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,7 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -31,10 +29,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.navigation.NavController
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.weatherapplication.data.WeatherRepository
 import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
@@ -70,7 +67,7 @@ fun Homescreen (bottomNavController: NavController,
         Row(
             modifier = Modifier.fillMaxWidth()
                 .padding(5.dp),
-            verticalAlignment=Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
+            verticalAlignment=Alignment.CenterVertically, //these two lines r for equal position visually of these 3 ui components
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
 //            Icon(
@@ -87,7 +84,7 @@ fun Homescreen (bottomNavController: NavController,
                 fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
             ),
                 modifier = Modifier.//size(40.dp)   .
-                weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuls sometimes
+                weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuals sometimes
                     .padding(1.dp),
                 textAlign= TextAlign.Center
             )
@@ -193,14 +190,16 @@ fun Homescreen (bottomNavController: NavController,
                             modifier = Modifier//.weight(3f)
                                 .padding(1.dp)
                                 .clickable{
-                                    bottomNavController.navigate(Screen.Forecast.route)
+                                    bottomNavController.navigate(Screen.Forecast.route){
+                                        launchSingleTop=true
+                                    }
                                 }
 
                         )
                     }
                     Spacer(modifier = Modifier.height(5.dp))
 
-                    timeList()
+                    TimeList()
 
 
                 }
@@ -208,27 +207,28 @@ fun Homescreen (bottomNavController: NavController,
 }
 
 
-data class cardItem(
+data class CardItem(
     val city:String,
     val update:String
     )
 
 @Composable
 fun CityList(){
-val CardList=listOf(
-    cardItem("a","sdvfs"),
-    cardItem("awd","vsfs"),
-    cardItem("afwa","ffss"),
-    cardItem("dcwa","fjtgs"),
-    cardItem("noa","fsdcs")
+val cardList=listOf(
+    CardItem("a","sites"),
+    CardItem("awd","Isis"),
+    CardItem("after","fess"),
+    CardItem("dicom","sites"),
+    CardItem("noa","sdks")
 )
 LazyRow (
     modifier = Modifier.height(98.dp).padding(1.dp),
     contentPadding = PaddingValues(14.dp),
     horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
-    items(CardList){
+    items(cardList){
         item->
+        //Glass
         Card(
             modifier = Modifier.width(125.dp).height(95.dp),
             shape = RoundedCornerShape(23.dp)
@@ -244,24 +244,29 @@ LazyRow (
 }
 }
 
+//@Composable
+//fun GlassCard(modifier: Modifier=Modifier, shape: RoundedCornerShape, content: () -> Unit) {
+//
+//}
 
-data class timecardItem(
+
+data class TimecardItem(
     val time :Int,
     val temp:Int
 )
 
 @Composable
-fun timeList(){
-    val CardListt=listOf(
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34),
-        timecardItem(32,34)
+fun TimeList(){
+    val cardList=listOf(
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34),
+        TimecardItem(32,34)
        
     )
     LazyRow (
@@ -269,7 +274,7 @@ fun timeList(){
         contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        items(CardListt){
+        items(cardList){
                 item->
             Card(
                 modifier = Modifier.width(71.dp).height(180.dp),

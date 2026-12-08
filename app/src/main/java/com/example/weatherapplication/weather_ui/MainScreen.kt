@@ -14,7 +14,12 @@ import com.example.weatherapplication.data.WeatherRepository
 import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
 import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModelFactory
 import com.example.weatherapplication.data.api.RetrofitInstance
-
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainScreen(){
@@ -36,9 +41,27 @@ fun MainScreen(){
     val bottomNavController = rememberNavController()
 
     Scaffold(
+//        bottomBar = {
+//            Text(
+//                text = "BOTTOM BAR TEST",
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .background(Color.Red)
+//                    .padding(20.dp),
+//                color = Color.White
+//            )
+     //   }
         bottomBar = {
             BottomNavigationBar(bottomNavController)
-          //  NavigationBar(bottomNavController)
+            Text(
+                text = "BOTTOM BAR TEST",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.Red)
+                    .padding(20.dp),
+                color = Color.White
+            )
+            //NavigationBar(bottomNavController)
         }
     ) {  innerPadding ->
 //Navigation Graph
