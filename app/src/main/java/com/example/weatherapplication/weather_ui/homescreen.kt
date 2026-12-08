@@ -250,7 +250,59 @@ fun Homescreen(
 
                 Spacer(modifier = Modifier.height(5.dp))
 
-                TimeList()
+                TimeList(
+                    times = weather?.hourly?.time.orEmpty(),
+                    temperatures = weather?.hourly?.temperature_2m.orEmpty()
+                )
+
+            }
+        }
+    }
+}
+
+@Composable
+fun TimeList(
+    times: List<String>,
+    temperatures: List<Double>
+) {
+
+    LazyRow(
+        modifier = Modifier
+            .height(200.dp)
+            .padding(2.dp),
+        contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+
+        items(times.indices.take(8).toList()) { index ->
+
+            Card(
+                modifier = Modifier
+                    .width(75.dp)
+                    .height(180.dp),
+                shape = RoundedCornerShape(23.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.25f)
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(8.dp)
+                ) {
+
+                    Text(
+                        text = times[index].substringAfter("T"),
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = "${temperatures[index]}°C",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
