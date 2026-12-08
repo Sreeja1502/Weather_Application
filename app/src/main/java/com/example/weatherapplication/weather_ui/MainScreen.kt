@@ -1,10 +1,11 @@
 package com.example.weatherapplication.weather_ui
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -14,91 +15,90 @@ import com.example.weatherapplication.data.WeatherRepository
 import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModel
 import com.example.weatherapplication.data.WeatherViewodel.WeatherViewModelFactory
 import com.example.weatherapplication.data.api.RetrofitInstance
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+
 
 @Composable
-fun MainScreen(){
+fun MainScreen() {
 
-    //depedency chain - 3 lines ->now weatherViewModel
-    //is available inside MainScreen.
-    val repository =WeatherRepository(RetrofitInstance.api)
-    val factory = WeatherViewModelFactory(repository)
-    val weatherviewmodel :WeatherViewModel = viewModel(factory=factory)
+    // Create the repository only once during this composition.
+    // It continues using your existing Retrofit API instance.
+    val repository = remember {
+        WeatherRepository(RetrofitInstance.api)
+    }
 
+    // The factory is also remembered to avoid unnecessary recreation.
+    val factory = remember(repository) {
+        WeatherViewModelFactory(repository)
+    }
 
-//     LaunchedEffect(Unit) {
-//         weatherviewmodel.getWeather(
-//             latitude = 23.83,
-//             longitude = 91.28
-//         )
-//     }
+    // Obtain the ViewModel using the existing repository and factory.
+    val weatherViewModel: WeatherViewModel = viewModel(
+        factory = factory
+    )
 
+    // Navigation controller manages all screens inside MainScreen.
     val bottomNavController = rememberNavController()
 
+
     Scaffold(
-//        bottomBar = {
-//            Text(
-//                text = "BOTTOM BAR TEST",
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .background(Color.Red)
-//                    .padding(20.dp),
-//                color = Color.White
-//            )
-     //   }
+
+        // Transparent background allows the weather-dependent
+        // background behind the Scaffold to remain visible.
+        containerColor = Color.Transparent,
+
+        // Persistent bottom navigation.
         bottomBar = {
             BottomNavigationBar(bottomNavController)
-            Text(
-                text = "BOTTOM BAR TEST",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.Red)
-                    .padding(20.dp),
-                color = Color.White
-            )
-            //NavigationBar(bottomNavController)
         }
-    ) {  innerPadding ->
-//Navigation Graph
+
+    ) { innerPadding ->
+
+        // Navigation graph connecting all existing screens.
         NavHost(
+
             navController = bottomNavController,
+
             startDestination = Screen.Home.route,
+
             modifier = Modifier.padding(innerPadding)
+
         ) {
+
             composable(Screen.Home.route) {
-                Homescreen(bottomNavController=bottomNavController,
-                    weatherViewModel = weatherviewmodel)
+
+                Homescreen(
+                    bottomNavController = bottomNavController,
+                    weatherViewModel = weatherViewModel
+                )
             }
 
             composable(Screen.Search.route) {
+
                 SearchScreen(bottomNavController)
             }
 
             composable(Screen.Saved.route) {
+
                 SavedScreen(bottomNavController)
             }
 
             composable(Screen.Settings.route) {
+
                 SettingScreen()
             }
 
             composable(Screen.Forecast.route) {
+
                 ForecastScreen(bottomNavController)
             }
         }
-
     }
-
 }
 
 
-@Preview(showBackground=true)
+@Preview(showBackground = true)
 @Composable
-fun Mainpreview(){
+fun Mainpreview() {
+
     MainScreen()
 }
