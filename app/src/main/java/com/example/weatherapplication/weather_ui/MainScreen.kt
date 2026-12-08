@@ -73,8 +73,10 @@ fun MainScreen() {
             }
 
             composable(Screen.Search.route) {
-
-                SearchScreen(bottomNavController)
+                SearchScreen(
+                    navController = bottomNavController,
+                    repository = repository
+                )
             }
 
             composable(Screen.Saved.route) {
