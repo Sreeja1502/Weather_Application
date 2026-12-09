@@ -23,6 +23,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -61,204 +62,206 @@ fun SearchScreen(
         query = it
     }
 
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp)
-        // .background(color = Color.Black)
-
+    WeatherBackground(  //Your HomeScreen might have actual weather data, so it can pass values,
+        temperature = null,//But SearchScreen doesn't need weather information just to display a gradient background.
+        humidity = null
     ) {
-
-        Row(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(5.dp),
-
-            verticalAlignment = Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
-            horizontalArrangement = Arrangement.SpaceBetween
+                .fillMaxSize()
+                .padding(20.dp)
+            // .background(color = Color.Black)
 
         ) {
 
-            //Search is a bottom navigation destination.generally don't need a back arrow on your four main tabs.
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "return",
+            Row(
                 modifier = Modifier
-                    .size(40.dp)
-                    .padding(4.dp)
-                    .clickable {
-                        navController.popBackStack()
-                    }
-            )
+                    .fillMaxWidth()
+                    .padding(5.dp),
 
-            Text(
-                "Search",
-                style = TextStyle(
-                    fontSize = 25.sp,              // change size
-                    fontWeight = FontWeight.Bold,  // bold, light, medium etc.
-                    fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
-                ),
+                verticalAlignment = Alignment.CenterVertically, //these two lines r for equipostion visually of these 3 ui components
+                horizontalArrangement = Arrangement.SpaceBetween
 
-                modifier = Modifier.
-                weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuls sometimes
-                    .padding(1.dp),
+            ) {
 
-                textAlign = TextAlign.Center
-            )
-
-            //  Divider(modifier = Modifier.width(292.dp))
-
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = "settings",
-                modifier = Modifier
-                    .size(40.dp)
-                    .padding(4.dp)
-            )
-
-        }
-
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-
-        // Search bar with voice recognition
-        searchbar(
-            query = query,
-            onQueryChange = { query = it },
-            onVoiceInput = { query = it },
-            onVoiceClick = startVoiceRecognition
-        )
-
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-
-        // Search button: fetches matching cities using the repository
-        Button(
-            onClick = {
-
-                scope.launch {
-
-                    loading = true
-                    message = ""
-                    selectedWeather = null
-                    cities = emptyList()
-
-                    try {
-
-                        cities = repository.searchCities(query)
-                            .results.orEmpty()
-
-                        if (cities.isEmpty()) {
-                            message = "No cities found"
-                        }
-
-                    } catch (e: Exception) {
-
-                        message = "Something went wrong. Try again."
-
-                    }
-
-                    loading = false
-                }
-            },
-
-            enabled = query.isNotBlank() && !loading,
-
-            modifier = Modifier.fillMaxWidth()
-
-        ) {
-            Text("Search")
-        }
-
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-
-        // Displays loading indicator while searching for cities
-        if (loading) {
-            CircularProgressIndicator()
-        }
-
-
-        // Displays error messages or search results information
-        Text(message)
-
-
-        // Displays the list of cities returned by the API
-        LazyColumn {
-
-            items(cities) { city ->
-
-                Card(
+                //Search is a bottom navigation destination.generally don't need a back arrow on your four main tabs.
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "return",
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 5.dp)
+                        .size(40.dp)
+                        .padding(4.dp)
                         .clickable {
+                            navController.popBackStack()
+                        }
+                )
 
-                            // Fetches current weather when a city is selected
-                            scope.launch {
+                Text(
+                    "Search",
+                    style = TextStyle(
+                        fontSize = 25.sp,              // change size
+                        fontWeight = FontWeight.Bold,  // bold, light, medium etc.
+                        fontFamily = FontFamily.Serif  // SansSerif, Monospace, or custom
+                    ),
 
-                                try {
+                    modifier = Modifier.weight(1f)    //better then size ,takes up required space efficiently in this way.but not good for visuls sometimes
+                        .padding(1.dp),
 
-                                    val weather =
-                                        repository.getCurrentWeather(
-                                            city.latitude,
-                                            city.longitude
-                                        )
+                    textAlign = TextAlign.Center
+                )
 
-                                    selectedWeather =
-                                        "${city.name}: ${weather.current.temperature_2m} °C"
+                //  Divider(modifier = Modifier.width(292.dp))
 
-                                    message = ""
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = "settings",
+                    modifier = Modifier
+                        .size(40.dp)
+                        .padding(4.dp)
+                )
 
-                                } catch (e: Exception) {
+            }
 
-                                    message = "Unable to load weather"
 
-                                }
+            Spacer(modifier = Modifier.height(20.dp))
+
+
+            // Search bar with voice recognition
+            Searchbar(
+                query = query,
+                onQueryChange = { query = it },
+                onVoiceInput = { query = it },
+                onVoiceClick = startVoiceRecognition
+            )
+
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+
+            // Search button: fetches matching cities using the repository
+            Button(
+                onClick = {
+
+                    scope.launch {
+
+                        loading = true
+                        message = ""
+                        selectedWeather = null
+                        cities = emptyList()
+
+                        try {
+
+                            cities = repository.searchCities(query)
+                                .results.orEmpty()
+
+                            if (cities.isEmpty()) {
+                                message = "No cities found"
                             }
+
+                        } catch (e: Exception) {
+
+                            message = "Something went wrong. Try again."
+
                         }
 
-                ) {
+                        loading = false
+                    }
+                },
 
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
+                enabled = query.isNotBlank() && !loading,
 
-                        Text(
-                            text = city.name,
-                            fontWeight = FontWeight.Bold
+                modifier = Modifier.fillMaxWidth()
+
+            ) {
+                Text("Search")
+            }
+
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+
+            // Displays loading indicator while searching for cities
+            if (loading) {
+                CircularProgressIndicator()
+            }
+
+
+            // Displays error messages or search results information
+            Text(message)
+
+
+            // Displays the list of cities returned by the API
+            LazyColumn {
+
+                items(cities) { city ->
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 5.dp)
+                            .clickable {
+                                // Fetches current weather when a city is selected
+                                scope.launch {
+                                    try {
+                                        val weather =
+                                            repository.getCurrentWeather(
+                                                city.latitude,
+                                                city.longitude
+                                            )
+
+                                        selectedWeather =
+                                            "${city.name}: ${weather.current.temperature_2m} °C"
+
+                                        message = ""
+
+                                    } catch (e: Exception) {
+                                        message = "Unable to load weather"
+
+                                    }
+                                }
+                            },
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color.White.copy(alpha = 0.35f) //- copy(alpha = 0.35f) → Makes the white background 35% opaque.
+                                                                            // - The background behind the card becomes partially visible.
                         )
 
-                        Text(city.country ?: "")
+                    ) {
 
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+
+                            Text(
+                                text = city.name,
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            Text(city.country ?: "")
+
+                        }
                     }
                 }
             }
+
+
+            // Displays the selected city's current temperature
+            selectedWeather?.let {
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
+
         }
-
-
-        // Displays the selected city's current temperature
-        selectedWeather?.let {
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = it,
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
-
     }
 }
 
-
 // Search bar with voice input and text input
 @Composable
-fun searchbar(
+fun Searchbar(
     query: String,
     onQueryChange: (String) -> Unit,
     onVoiceInput: (String) -> Unit,

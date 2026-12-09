@@ -195,10 +195,15 @@ fun Homescreen(
 
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "Add",
+                        contentDescription = "Add City",
                         modifier = Modifier
                             .padding(3.dp)
-                            .size(37.dp),
+                            .size(37.dp)
+                            .clickable {
+                              bottomNavController.navigate(Screen.Search.route){
+                                  launchSingleTop=true //prevents pushing a duplicate copy of a destination if it is already at the top of the back stack.
+                              }
+                            },
                         tint = Color.White
                     )
                 }
