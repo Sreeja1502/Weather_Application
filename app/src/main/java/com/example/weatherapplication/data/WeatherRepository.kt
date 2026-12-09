@@ -1,5 +1,6 @@
 package com.example.weatherapplication.data
 
+import com.example.weatherapplication.data.api.GeocodingResponse
 import com.example.weatherapplication.data.api.WeatherResponse
 import com.example.weatherapplication.data.api.weatherapiservice
 

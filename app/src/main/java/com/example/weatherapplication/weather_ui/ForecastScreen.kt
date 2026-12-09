@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -55,13 +57,13 @@ fun ForecastScreen(navController: NavController,
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(5.dp)
+                .padding(16.dp)
             // .background(color = Color.Black)
 
         ) {
             //Top Bar
             Row(
-                modifier = Modifier.fillMaxWidth(),
+              //  modifier = Modifier.fillMaxWidth(),
                 // .padding(5.dp),
                 verticalAlignment = Alignment.CenterVertically  //these two lines r for equipostion visually of these 3 ui components
                 // horizontalArrangement = Arrangement.SpaceBetween
@@ -90,7 +92,7 @@ fun ForecastScreen(navController: NavController,
 
                 Text(
                     "7-Days Forecast",
-                    fontSize = 25.sp,
+                    fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
 //                    style = TextStyle(
@@ -107,19 +109,16 @@ fun ForecastScreen(navController: NavController,
                 //  Divider(modifier = Modifier.width(292.dp))
 
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.width(8.dp))
 
                 if (weather == null) {
 
                     Box(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "Loading forecast...",
-                            color = Color.White,
-                            fontSize = 18.sp
-                        )
+                        //Text(text = "Loading forecast...", color = Color.White, fontSize = 18.sp)
+                        CircularProgressIndicator(color = Color.White)
                     }
 
                 } else {
@@ -128,12 +127,12 @@ fun ForecastScreen(navController: NavController,
 
                     Text(
                         text = "Daily temperature",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
                         color = Color.White
                     )
 
-                    Spacer(modifier = Modifier.height(15.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
 
                     LazyColumn(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -177,10 +176,10 @@ fun ForecastScreen(navController: NavController,
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(85.dp),
-        shape = RoundedCornerShape(22.dp),
+            .height(80.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color.White.copy(alpha = 0.25f)
+            containerColor = Color.White.copy(alpha = 0.28f)
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 4.dp
@@ -197,9 +196,10 @@ fun ForecastScreen(navController: NavController,
 
             Text(
                 text = date,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.White
+                //fontSize = 16.sp,
+                color = Color.White,
+                fontWeight = FontWeight.SemiBold
+
             )
 
             Row(
@@ -208,14 +208,15 @@ fun ForecastScreen(navController: NavController,
 
                 Text(
                     text = "↑ ${maxTemperature}°",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    //fontSize = 16.sp,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+
                 )
 
                 Text(
                     text = "↓ ${minTemperature}°",
-                    fontSize = 16.sp,
+                   // fontSize = 16.sp,
                     color = Color.White.copy(alpha = 0.85f)
                 )
             }

@@ -11,11 +11,16 @@ import kotlinx.coroutines.launch
 class WeatherViewModel(
     private val repository: WeatherRepository
 ): ViewModel() {
-    private val _weather = MutableStateFlow<WeatherResponse?>(null) //initially null,mutable
-    //The ViewModel should control the state.This is our observable state.
 
-    //the UI only gets:
+    private val _weather = MutableStateFlow<WeatherResponse?>(null) //initially null,mutable//The ViewModel should control the state.This is our observable state.
+               //the UI only gets:
     val weather: StateFlow<WeatherResponse?> = _weather//which is read-only.
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error
 
 //    fun getWeather(
 //        latitude:Double,
@@ -43,22 +48,19 @@ class WeatherViewModel(
         longitude: Double
     ) {
         viewModelScope.launch {
-            try {
-                println("WEATHER: Starting API request")
+            _isLoading.value = true
+            _error.value = null
 
-                val result = repository.getCurrentWeather(
+            try {
+                _weather.value = repository.getCurrentWeather(
                     latitude = latitude,
                     longitude = longitude
                 )
 
-                println("WEATHER: API request successful")
-                println("WEATHER: Temperature = ${result.current.temperature_2m}")
-
-                _weather.value = result
-
             } catch (e: Exception) {
-                println("WEATHER ERROR: ${e.message}")
-                e.printStackTrace()
+                _error.value = "Unable to load weather. Check your connection."
+            } finally {
+                _isLoading.value = false
             }
         }
     }
