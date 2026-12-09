@@ -260,124 +260,23 @@ fun Homescreen(
     }
 }
 
+
 @Composable
-fun TimeList(
-    times: List<String>,
-    temperatures: List<Double>
+fun TimeList(times: List<String>,
+             temperatures: List<Double>
 ) {
 
-    LazyRow(
-        modifier = Modifier
-            .height(200.dp)
-            .padding(2.dp),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-
-        items(times.indices.take(8).toList()) { index ->
-
-            Card(
-                modifier = Modifier
-                    .width(75.dp)
-                    .height(180.dp),
-                shape = RoundedCornerShape(23.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.25f)
-                )
-            ) {
-
-                Column(
-                    modifier = Modifier.padding(8.dp)
-                ) {
-
-                    Text(
-                        text = times[index].substringAfter("T"),
-                        color = Color.White
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Text(
-                        text = "${temperatures[index]}°C",
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-    }
-}
-
-
-// Other city card data
-data class CardItem(
-    val city: String,
-    val update: String
-)
-
-@Composable
-fun CityList() {
-
-    val cardList = listOf(
-        CardItem("a", "sites"),
-        CardItem("awd", "Isis"),
-        CardItem("after", "fess"),
-        CardItem("dicom", "sites"),
-        CardItem("noa", "sdks")
-    )
-
-    LazyRow(
-        modifier = Modifier
-            .height(98.dp)
-            .padding(1.dp),
-        contentPadding = PaddingValues(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-
-        items(cardList) { item ->
-
-            Card(
-                modifier = Modifier
-                    .width(125.dp)
-                    .height(95.dp),
-                shape = RoundedCornerShape(23.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.25f)
-                )
-            ) {
-
-                Column(
-                    modifier = Modifier.padding(8.dp)
-                ) {
-                    Text(item.city, color = Color.White)
-                    Text(item.update, color = Color.White)
-                }
-            }
-        }
-    }
-}
-
-
-// Hourly weather card data
-data class TimecardItem(
-    val time: Int,
-    val temp: Int
-)
-
-@Composable
-fun TimeList() {
-
-    val cardList = listOf(
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34),
-        TimecardItem(32, 34)
-    )
+//    val cardList = listOf(
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34),
+//        TimecardItem(32, 34)
+//    )
 
     LazyRow(
         modifier = Modifier
@@ -387,7 +286,7 @@ fun TimeList() {
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
 
-        items(cardList) { item ->
+        items(times.indices.take(8).toList()) { item ->
 
             Card(
                 modifier = Modifier
@@ -402,14 +301,94 @@ fun TimeList() {
                 Column(
                     modifier = Modifier.padding(8.dp)
                 ) {
+                    Text(
+                        text = times[item].substringAfter("T"),
+                        color = Color.White
+                    )
+//                    Text("${item.time} AM", color = Color.White)
+//                    Text("${item.temp} C", color = Color.White)
 
-                    Text("${item.time} AM", color = Color.White)
-                    Text("${item.temp} C", color = Color.White)
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = "${temperatures[item]}°C",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
     }
 }
+
+
+// Other city card data
+//data class CardItem(
+//    val city: String,
+//    val update: String
+//)
+
+@Composable
+fun CityList() {
+
+//    val cardList = listOf(
+//        CardItem("a", "sites"),
+//        CardItem("awd", "Isis"),
+//        CardItem("after", "fess"),
+//        CardItem("dicom", "sites"),
+//        CardItem("noa", "sdks")
+//    )
+    val cities = listOf(
+        "Agartala",
+        "Kolkata",
+        "Delhi",
+        "Mumbai"
+    )
+
+    LazyRow(
+        modifier = Modifier
+            .height(95.dp)
+            .padding(10.dp),
+       // contentPadding = PaddingValues(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+
+        items(cities) { city ->
+
+            Card(
+                modifier = Modifier
+                    .width(115.dp)
+                    .height(90.dp),
+                shape = RoundedCornerShape(23.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.25f)
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(12.dp)
+                ) {
+                    Text(
+                        text=city,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold)
+
+                    Text(
+                        text="View weather",
+                        color=Color.White)
+                  //  Text(item.update, color = Color.White)
+                }
+            }
+        }
+    }
+}
+
+
+// Hourly weather card data
+//data class TimecardItem(
+//    val time: Int,
+//    val temp: Int
+//)
 
 
 @Preview(showBackground = true)
