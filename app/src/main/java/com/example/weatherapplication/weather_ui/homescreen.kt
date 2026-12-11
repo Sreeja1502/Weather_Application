@@ -70,7 +70,7 @@ fun Homescreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(5.dp)
+                .padding(10.dp)
         ) {
 
             // Top bar
@@ -130,7 +130,7 @@ fun Homescreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(12.dp),
+                            .padding(3.dp),
                         contentAlignment = Alignment.TopStart
                     ) {
 
@@ -142,8 +142,9 @@ fun Homescreen(
                                 } else {
                                     "Loading..."
                                 },
+                                Modifier.padding(3.dp),
                                 color = Color.White,
-                                fontSize = 38.sp,
+                                fontSize = 30.sp,
                                 fontWeight = FontWeight.Bold
                             )
 
@@ -285,7 +286,7 @@ fun TimeList(times: List<String>,
 
     LazyRow(
         modifier = Modifier
-            .height(200.dp)
+            .height(178.dp)
             .padding(2.dp),
         contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)

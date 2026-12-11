@@ -107,9 +107,9 @@ fun ForecastScreen(navController: NavController,
 //                    textAlign = TextAlign.Center
                 )
                 //  Divider(modifier = Modifier.width(292.dp))
+            }
 
-
-                Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
                 if (weather == null) {
 
@@ -164,7 +164,7 @@ fun ForecastScreen(navController: NavController,
             }
         }
     }
-}
+
 
     @Composable
     fun ForecastCard(
