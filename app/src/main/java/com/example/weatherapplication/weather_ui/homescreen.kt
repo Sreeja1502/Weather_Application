@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,7 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
@@ -70,7 +73,8 @@ fun Homescreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(10.dp)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 10.dp)
         ) {
 
             // Top bar
@@ -116,25 +120,29 @@ fun Homescreen(
 
                 Card(
                     modifier = Modifier
-                        .width(380.dp)
-                        .height(160.dp)
-                        .padding(1.dp),
+                        .fillMaxWidth()
+                        .height(160.dp),
+                       // .padding(1.dp),
                     shape = RoundedCornerShape(23.dp),
-                    elevation = CardDefaults.cardElevation(6.dp),
+                    elevation = CardDefaults.cardElevation(1.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color.White.copy(alpha = 0.25f),
+                        containerColor = Color.White.copy(alpha = 0.22f),
                         contentColor = Color.White
                     )
                 ) {
 
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(3.dp),
-                        contentAlignment = Alignment.TopStart
-                    ) {
+//                    Box(
+//                        modifier = Modifier
+//                            .fillMaxSize()
+//                            .padding(3.dp),
+//                        contentAlignment = Alignment.TopStart
+ //                  ) {
 
-                        Column {
+                        Column(
+                            modifier = Modifier.fillMaxSize()
+                                .padding(20.dp),
+                            verticalArrangement = Arrangement.Center
+                        ) {
 
                             Text(
                                 text = if (weather != null) {
@@ -142,7 +150,7 @@ fun Homescreen(
                                 } else {
                                     "Loading..."
                                 },
-                                Modifier.padding(3.dp),
+                                //Modifier.padding(3.dp),
                                 color = Color.White,
                                 fontSize = 30.sp,
                                 fontWeight = FontWeight.Bold
@@ -165,7 +173,7 @@ fun Homescreen(
                                 )
                             }
                         }
-                    }
+                   // }
                 }
             }
 
@@ -297,7 +305,8 @@ fun TimeList(times: List<String>,
             Card(
                 modifier = Modifier
                     .width(71.dp)
-                    .height(180.dp),
+                    .fillMaxHeight(),
+                    //.height(180.dp),
                 shape = RoundedCornerShape(23.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White.copy(alpha = 0.25f)
